@@ -1,0 +1,238 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =================================
+   KASHKART - GLOBAL STYLING
+================================= */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F7F9F7;
+    color: #35443D;
+    font-family: 'Manrope', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: #DDEFE7;
+    color: #243F37;
+  }
+
+  :focus-visible {
+    outline: 2px solid #477C6B;
+    outline-offset: 3px;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+/* =================================
+   REUSABLE COMPONENT STYLES
+================================= */
+
+@layer components {
+
+  /* Primary button */
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+    rounded-xl px-5 py-2.5 text-sm font-semibold
+    transition-all duration-200
+    disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+    rounded-xl px-5 py-2.5 text-sm font-semibold
+    bg-brand-600 text-white
+    hover:bg-brand-700 hover:shadow-md
+    active:scale-95 transition-all duration-200;
+  }
+
+  /* Pink accent button */
+
+ .btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: #F8E4E8;
+  color: #654D55;
+  transition: all 0.2s ease;
+}
+
+.btn-accent:hover {
+  background-color: #F2D3DA;
+}
+
+.btn-accent:active {
+  transform: scale(0.95);
+}
+
+  /* Outline button */
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+    rounded-xl px-5 py-2.5 text-sm font-semibold
+    border border-brand-200 bg-white text-brand-700
+    hover:bg-brand-50
+    transition-all duration-200;
+  }
+
+  /* Danger button */
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2
+    rounded-xl px-5 py-2.5 text-sm font-semibold
+    bg-red-600 text-white hover:bg-red-700
+    transition-all duration-200;
+  }
+
+  /* Input fields */
+
+
+/* Input fields - KashKart pastel theme */
+
+.input {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #E2EAE5;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  color: #35443D;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input::placeholder {
+  color: #9CA3AF;
+}
+
+.input:focus {
+  border-color: #78B395;
+  box-shadow: 0 0 0 3px rgba(120, 179, 149, 0.15);
+}
+
+
+  /* Form labels */
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-[#47574E];
+  }
+
+  /* Cards */
+
+  .card {
+    @apply rounded-2xl
+    border border-[#E9EEE9]
+    bg-white shadow-sm;
+  }
+
+  /* Badges */
+
+  .badge {
+    @apply inline-flex items-center
+    rounded-full px-3 py-1
+    text-xs font-semibold;
+  }
+}
+
+/* =================================
+   CUSTOM ANIMATIONS
+================================= */
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-in {
+  animation: toast-in 0.2s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-in-out;
+}
+
+/* =================================
+   SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F9F7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4E2D4;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #78B395;
+}
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
